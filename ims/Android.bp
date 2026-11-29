@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "privapp-permissions-mtk-ims.xml",
+    src: "prebuilt/privapp-permissions-mtk-ims.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

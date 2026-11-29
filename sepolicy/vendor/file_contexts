@@ -1,0 +1,2 @@
+# Minimal vendor file_contexts stubs for vegas bring-up
+/vendor/bin/hw/android\.hardware\.boot-service\.mtk           u:object_r:hal_bootctl_default_exec:s0

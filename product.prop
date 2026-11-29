@@ -1,0 +1,7 @@
+# Product partition properties
+ro.product.marketname=moto g power (2026)
+ro.product.model_for_attestation=vegas
+
+# eSIM (XT2617V: slot 1, MEP disabled)
+ro.telephony.esim_slot_id=1
+ro.mot.MepEnabled=false

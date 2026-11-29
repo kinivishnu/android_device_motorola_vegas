@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_enableDisplayCutoutProtection">true</bool>
+    <string translatable="false" name="config_frontBuiltInDisplayCutoutProtection">M 503,67 a 37,37 0 1 0 74,0 a 37,37 0 1 0 -74,0 Z</string>
+    <string translatable="false" name="config_protectedCameraId">1</string>
+    <integer-array name="config_face_auth_props">
+        <item>540</item>
+        <item>74</item>
+        <item>0</item>
+    </integer-array>
+</resources>

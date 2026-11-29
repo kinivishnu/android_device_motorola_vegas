@@ -1,0 +1,15 @@
+# Vendor-facing props for bring-up (stock vendor image supplies most)
+
+ro.vendor.product.display=moto g power (XT2617V)
+ro.hardware=mt6835
+ro.board.platform=mt6835
+
+# This unit (XT2617V, pure cashmere, 8/128). Read from the running vendor.
+persist.vendor.hardware.fingerprint=fpc
+ro.vendor.hw.fps=true
+ro.vendor.hw.nfc=nq
+ro.vendor.hw.nfc.vendor=nxp
+ro.vendor.hw.dualsim=true
+ro.vendor.hw.esim=true
+ro.vendor.hw.ram=8GB
+ro.vendor.hw.storage=128GB

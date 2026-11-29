@@ -1,0 +1,24 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+sh_binary {
+    name: "init.oem.fingerprint.sh",
+    src: "init.oem.fingerprint.sh",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.mmi.overlay.rc",
+    src: "init.mmi.overlay.rc",
+    relative_install_path: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.vegas_nfc.rc",
+    src: "init.vegas_nfc.rc",
+    relative_install_path: "init",
+    system_ext_specific: true,
+}

@@ -1,0 +1,22 @@
+# Moto G Power 2026 (vegas26) system properties
+
+ro.sf.lcd_density=390
+ro.opengles.version=196610
+ro.hardware.egl=meow
+ro.hardware.vulkan=mali
+
+# Telephony (LTE/NR dual)
+ro.telephony.default_network=26,26
+
+# Crypto / FBE (matches stock fstab)
+ro.crypto.volume.filenames_mode=aes-256-cts
+
+# USB
+persist.sys.usb.config=adb
+
+# Virtual A/B
+ro.virtual_ab.enabled=true
+ro.virtual_ab.compression.enabled=true
+
+# Treble
+ro.treble.enabled=true
