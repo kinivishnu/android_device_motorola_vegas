@@ -18,6 +18,7 @@ BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS := \
     boot \
+    dtbo \
     init_boot \
     product \
     system \
@@ -66,6 +67,7 @@ BOARD_DTB_OFFSET := 0x07c88000
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_MOVE_GKI_AVB_KEYS_TO_VENDOR_BOOT := true
 
 BOARD_BOOT_HEADER_VERSION := 4
@@ -85,10 +87,12 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 # Do NOT set TARGET_NO_KERNEL_OVERRIDE — that skips lineage kernel.mk's
 # copy of TARGET_PREBUILT_KERNEL to $(PRODUCT_OUT)/kernel.
-TARGET_KERNEL_SOURCE := kernel/motorola/mt6835
-TARGET_KERNEL_CONFIG := gki_defconfig
-TARGET_KERNEL_ADDITIONAL_FLAGS := KCFLAGS=-Wno-uninitialized-const-pointer
+TARGET_FORCE_PREBUILT_KERNEL := true
+TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/$(BOARD_KERNEL_IMAGE_NAME)
+# Silence the prebuilt-kernel-without-headers warning (GKI Image.gz from stock).
+TARGET_PREBUILT_KERNEL_HEADERS := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
+BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
 
 # First-stage modules are loaded from the stock vendor_boot list.
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/modules/ramdisk/*.ko)
