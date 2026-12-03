@@ -134,15 +134,43 @@ PRODUCT_COPY_FILES += \
 # Init helpers from the booting vegas26 Lineage tree. Android.bp marks them
 # vendor=true; they install once BOARD_PREBUILT_VENDORIMAGE is dropped.
 PRODUCT_PACKAGES += \
+    chipinfo \
+    libshim_hwc \
+    libshim_pq_bt \
+    android.hardware.graphics.allocator@4.0-service-mediatek_symlink \
+    camerahalserver_symlink \
     init.mmi.overlay.rc \
     init.oem.fingerprint.sh
 
-# Fstab
+# Fstab & ueventd & init
 PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/rootdir/etc/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc \
+    $(DEVICE_PATH)/rootdir/etc/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
+    $(DEVICE_PATH)/rootdir/etc/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json \
+    $(DEVICE_PATH)/rootdir/etc/fstab.enableswap:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.enableswap \
+    $(DEVICE_PATH)/rootdir/etc/fstab.mt6835:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.mt6835 \
+    $(DEVICE_PATH)/rootdir/etc/fstab.mt6835:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.emmc \
     $(DEVICE_PATH)/rootdir/etc/fstab.mt6835:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6835 \
     $(DEVICE_PATH)/rootdir/etc/fstab.mt6835:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.emmc \
     $(DEVICE_PATH)/rootdir/etc/fstab.mt6835:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.mt6835 \
-    $(DEVICE_PATH)/rootdir/init.recovery.mt6835.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6835.rc
+    $(DEVICE_PATH)/rootdir/init.recovery.mt6835.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6835.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/apanic.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/apanic.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.aee.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.aee.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.cgroup.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.cgroup.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.connectivity.common.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.connectivity.common.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.connectivity.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.connectivity.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init_connectivity.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init_connectivity.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.mmi.backup.trustlet.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mmi.backup.trustlet.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.mmi.chipset.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mmi.chipset.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.mmi.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mmi.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.mmi.tcmd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mmi.tcmd.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.mmi.usb.configfs.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mmi.usb.configfs.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.modem.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.modem.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.mt6835.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mt6835.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.mt6835.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mt6835.usb.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.mtkgki.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mtkgki.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.project.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.project.rc \
+    $(DEVICE_PATH)/rootdir/etc/init/hw/init.sensor_2_0.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.sensor_2_0.rc
 
 # Touch panel firmware for recovery ramdisk (before /vendor is mounted)
 PRODUCT_COPY_FILES += \
@@ -164,5 +192,6 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek \
     hardware/motorola
 
-# Proprietary vendor
+# Proprietary vendor & symlinks
+$(call inherit-product, $(DEVICE_PATH)/symlinks.mk)
 $(call inherit-product, vendor/motorola/vegas/vegas-vendor.mk)

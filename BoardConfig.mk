@@ -48,7 +48,48 @@ TARGET_NO_BOOTLOADER := true
 TARGET_SCREEN_DENSITY := 390
 
 # HIDL / VINTF
-DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/vintf/manifest.xml
+DEVICE_MANIFEST_FILE := \
+    $(DEVICE_PATH)/vintf/manifest.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.health-service.example.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.security.keymint-service.trustonic.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.usb-aidl-service.mediatek.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.usb.gadget-service.mediatek.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.wifi@1.0-service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.wifi.hostapd.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/android.hardware.wifi.supplicant.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/com.motorola.hardware.display.panel-service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/com.motorola.hardware.display.touch.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/dms-service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/face-default_2.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/fdrcontrol_1.2_manifest.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/gnss@2.1-service-mediatek.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/gnss-default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/lbs_hidl_service@1.0.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/lights-mtk-default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_cameraproviderhidl.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_clientapi.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_hwcomposer.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_IMoto_Fingerprint.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_media_c2_V1_1_atom_only.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/manifest_rcs.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/memtrack-mediatek.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/motorola.hardware.camera.imgtuner.aidl.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/motorola.hardware.haptic.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/motorola.hardware.health.service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/motorola.hardware.input@1.1-service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/motorola.hardware.mtk.fm.service.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/motorola.hardware.sensors.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/motorola.hardware.wireless.wlc.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/mtkgnss-batching.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/mtkpower_applist-mtk-default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/power-mediatek.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/sarwifi-default.xml \
+    $(DEVICE_PATH)/configs/vintf/manifest/vibrator-mtk-default.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml \
     $(DEVICE_PATH)/configs/framework_compatibility_matrix.xml
@@ -94,10 +135,12 @@ TARGET_PREBUILT_KERNEL_HEADERS := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
 BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
 
-# First-stage modules are loaded from the stock vendor_boot list.
+# First-stage & vendor_dlkm modules are loaded from the stock lists.
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/modules/ramdisk/*.ko)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/vendor_ramdisk.modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/vendor_ramdisk.modules.load.recovery))
+BOARD_VENDOR_KERNEL_MODULES := $(wildcard vendor/motorola/vegas/proprietary/vendor_dlkm/lib/modules/*.ko)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/vendor_dlkm.modules.load))
 
 # Partitions (bytes from the stock dump)
 BOARD_FLASH_BLOCK_SIZE := 262144

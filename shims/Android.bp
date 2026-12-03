@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libshim_hwc",
+    srcs: ["libshim_hwc.cpp"],
+    vendor: true,
+}
+
+cc_library_shared {
+    name: "libshim_pq_bt",
+    srcs: ["libshim_pq_bt.cpp"],
+    shared_libs: ["liblog"],
+    vendor: true,
+}

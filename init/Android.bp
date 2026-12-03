@@ -9,6 +9,20 @@ sh_binary {
     vendor: true,
 }
 
+install_symlink {
+    name: "android.hardware.graphics.allocator@4.0-service-mediatek_symlink",
+    vendor: true,
+    installed_location: "bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek",
+    symlink_target: "/vendor/bin/hw/mt6835/android.hardware.graphics.allocator@4.0-service-mediatek.mt6835",
+}
+
+install_symlink {
+    name: "camerahalserver_symlink",
+    vendor: true,
+    installed_location: "bin/hw/camerahalserver",
+    symlink_target: "mt6835/camerahalserver",
+}
+
 prebuilt_etc {
     name: "init.mmi.overlay.rc",
     src: "init.mmi.overlay.rc",
