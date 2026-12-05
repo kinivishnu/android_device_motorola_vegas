@@ -1,72 +1,48 @@
-# Device Tree for Motorola Moto G Power 2026 (`vegas`)
+# Device configuration for the Motorola Moto G Power (2026)
 
-LineageOS 24.0 device configuration for the **Motorola Moto G Power 2026** (`vegas` / `XT2617V`, MediaTek MT6835).
+The Moto G Power (2026) (codenamed _vegas_ / _vegas26_) is a mid-range smartphone from Motorola.
 
----
+## Device specifications
 
-## Feature Matrix
+| Basic | Spec |
+|------:|:-----|
+| SoC | MediaTek Dimensity 6300 (MT6835) |
+| CPU | Cortex-A55 |
+| GPU | Mali (stock `ro.hardware.vulkan=mali`) |
+| Model | moto g power - 2026 / XT2617V |
+| Shipped Android | 16 (`W1WEOS36.48-22-3-3-4-2`), vendor VNDK 33 |
+| Kernel | GKI 5.15.180-android13-8, boot header v4 |
+| Boot layout | `boot` + `init_boot` + `vendor_boot` + `dtbo` (no recovery partition) |
+| Storage | UFS, Virtual A/B, dynamic partitions, EROFS |
+| Display | 1080 x 2388, 390 dpi, 30/60/90/120 Hz, center punch-hole. Panel driver `dsi_panel_mot_vdo_txd_nt36672c_1080_2388_dphy_120hz` (Novatek NT36672C). Other panel modules are present for other SKUs. |
+| Touch | ILITEK on this unit (`ilitek_v3_mmi` bound). Nova and Focaltech modules are also loaded for other SKUs. |
+| RAM / storage | 8 GB / 128 GB |
+| Battery | Li-ion, 5168 mAh design capacity |
+| Biometrics | FPC fingerprint (`vendor.hw.fps.ident=fpc`), face unlock. No under-display fingerprint. Goodix service is also installed. |
+| Sensors | ST LSM6DSO accel/gyro, QST QMC6308 magnetometer, Bosch BMP580 barometer, Sensortek STK3A5X light/proximity, STK6A2X flicker |
+| Cameras | 3, Camera HAL 3.6 |
+| NFC | NXP (`ro.vendor.hw.nfc=nq`), service `nfc_hal_service` running |
+| Radio | Dual SIM + eSIM (slot 1), Tracfone, `XT2617V`, default network 26,26 |
+| Haptics | Awinic AW862x |
+| Wi-Fi | MediaTek connac (`wlan_drv_gen4m_6835`), `/dev/wmtWifi` present |
+| Composer | `hwcomposer-3-1` running, `ro.hardware.hwcomposer=mtk_common` |
+| Fstab | Live `/vendor/etc/fstab.mt6835` matches the ramdisk copy. Encryption line is FBE `aes-256-xts` with wrapped keys. |
+| Security patch | 2026-04-01 |
 
-| Feature | Status | Notes |
-| --- | --- | --- |
-| Boot / Recovery | Working | A/B seamless updates, `init_boot` + `vendor_boot` |
-| SELinux | Enforcing | Clean policy, no `SELINUX_IGNORE_NEVERALLOWS` |
-| Display & Touch | Working | 120Hz |
-| Cellular / Data / 5G | Working | 5G, 5G+ / 5G UC / 5G UW indicators |
-| Voice / VoLTE / IMS | Working | Patched `ImsService.apk` |
-| Wi-Fi | Working | |
-| Bluetooth | Working | |
-| Audio | Working | |
-| Camera | Working | |
-| Fingerprint | Working | |
-| Sensors | Working | |
-| GPS / GNSS | Working | |
-| USB / MTP / ADB | Working | |
+## Trees
 
----
+| Path | Contents |
+|------|----------|
+| `device/motorola/vegas` | This tree |
+| `device/motorola/vegas-kernel` | Prebuilt GKI, DTB, DTBO, module load lists |
+| `vendor/motorola/vegas` | Prebuilt `vendor` / `vendor_dlkm` / `system_dlkm` |
 
-## Device Quirks
+`evolution.dependencies` lists the kernel, vendor, `hardware/mediatek`, and `device/mediatek/sepolicy_vndr` repos an Evolution X build expects.
 
-1. **4KB-aligned stock vendor blobs**:
-   `device.mk` sets `PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false` because stock vendor ELF binaries/libraries are 4KB-aligned.
-2. **US 5G+ / 5G UC / 5G UW indicators**:
-   Stock `ImsService.apk` is patched in `vendor/motorola/vegas` for proper US carrier 5G+ / 5G UC / 5G UW icon reporting.
-3. **Prebuilt kernel & modules**:
-   Kernel image, DTB, and kernel modules are prebuilt from stock in `device/motorola/vegas-kernel`.
-4. **Compatibility shims**:
-   `libbase_shim` (from `hardware/lineage/compat`) is linked via `extract-files.py` for stock blobs referencing `android::base::Trim(const std::string&)`.
+## Building (Evolution X `cnb`)
 
----
-
-## Build Instructions
-
-### 1. Initialize LineageOS 24.0 source
-```bash
-repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
-repo sync -c -j$(nproc)
-```
-
-### 2. Add local manifest
-Create `.repo/local_manifests/vegas.xml`:
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<manifest>
-  <remote name="kinivishnu" fetch="https://github.com/kinivishnu/" />
-
-  <project path="device/motorola/vegas" name="android_device_motorola_vegas" remote="kinivishnu" revision="lineage-24.0" />
-  <project path="device/motorola/vegas-kernel" name="android_device_motorola_vegas-kernel" remote="kinivishnu" revision="lineage-24.0" />
-  <project path="vendor/motorola/vegas" name="proprietary_vendor_motorola_vegas" remote="kinivishnu" revision="lineage-24.0" />
-</manifest>
-```
-Then sync:
-```bash
-repo sync -c -j$(nproc)
-```
-
-### 3. Build
 ```bash
 source build/envsetup.sh
-breakfast vegas
-croot
-brunch vegas
+lunch lineage_vegas-cp2a-userdebug
+m evolution
 ```
-Output zip will be in `out/target/product/vegas/lineage-24.0-*-UNOFFICIAL-vegas.zip`.

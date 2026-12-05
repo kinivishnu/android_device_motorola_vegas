@@ -102,6 +102,8 @@ $(call inherit-product, hardware/mediatek/frameworks/mediatek-frameworks.mk)
 PRODUCT_PACKAGES += \
     ImsService \
     MtkGbaService \
+    mediatek-ims-base \
+    mediatek-ims-oem-plugin \
     moto-telephony \
     OpenEUICC \
     MotoEuicc \
@@ -156,8 +158,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_SHIPPING_API_LEVEL := 36
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
-PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
-PRODUCT_CHARACTERISTICS := nosdcard
+PRODUCT_CHARACTERISTICS := default
 
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \

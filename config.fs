@@ -1,2 +1,0 @@
-[AID_VENDOR_APUSYS]
-value:5200

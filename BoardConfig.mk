@@ -14,6 +14,9 @@ BUILD_BROKEN_DUP_RULES := true
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
 
+# Bring-up: stock vendor sepolicy will not match an A17 system on day one.
+SELINUX_IGNORE_NEVERALLOWS := true
+
 # A/B — no odm, no dedicated recovery partition (stock super layout)
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS := \
@@ -48,7 +51,6 @@ TARGET_NO_BOOTLOADER := true
 TARGET_SCREEN_DENSITY := 390
 
 # HIDL / VINTF
-DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/vintf/manifest.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml \
     $(DEVICE_PATH)/configs/framework_compatibility_matrix.xml
@@ -212,5 +214,3 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit prebuilt vendor images (v1). extract-files.py replaces this later.
 include vendor/motorola/vegas/BoardConfigVendor.mk
-
-TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs

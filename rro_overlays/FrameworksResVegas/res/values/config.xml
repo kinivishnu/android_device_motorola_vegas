@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Display cutout & status bar (stock -4-2 overlay values) -->
-    <string translatable="false" name="config_mainBuiltInDisplayCutout">M -45,0 L 45,0 L 45,112 L -45,112 Z</string>
+    <!-- Display cutout & status bar (center circle holepunch matching SystemUI protection) -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M -37,67 a 37,37 0 1,0 74,0 a 37,37 0 1,0 -74,0 Z</string>
     <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
     <dimen name="status_bar_height">35dp</dimen>
     <dimen name="status_bar_height_portrait">35dp</dimen>
